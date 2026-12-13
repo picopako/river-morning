@@ -113,6 +113,7 @@ declare global {
 }
 
 const _d = new THREE.Vector3(), _q = new THREE.Quaternion();
+const upAxis = new THREE.Vector3(0, 1, 0);
 const _feet = new THREE.Vector3(), _mid = new THREE.Vector3(), _eye = new THREE.Vector3(), _look = new THREE.Vector3();
 const DEG = Math.PI / 180;
 const _head = new THREE.Vector3();
@@ -271,6 +272,8 @@ export async function installFishing(o: FishingOptions): Promise<FishingSystem> 
       if (sim.state === 'aiming' && !posing) {
         // the cast goes where the player looks (the gameplay camera's heading)
         camera.getWorldDirection(_d);
+        // Keep the existing turn-rate limit and rod animation, with XR gaze relative to the follow camera.
+        if (engine.pico?.active) _d.applyAxisAngle(upAxis, -engine.pico.aim);
         hooks.face(_d.x, _d.z, dt, TURN_AIM);
       } else if (sim.state === 'fight') {
         _d.subVectors(sim.fish.pos, sim.feet);

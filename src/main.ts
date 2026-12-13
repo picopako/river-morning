@@ -372,9 +372,10 @@ async function main() {
         window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code }));
       };
       engine.pico = installXR(THREE, engine.renderer, engine.scene, camera, {
+        resolution: .55,
         title: '晨河钓场|River morning', sides: 8, colors: ['#142f3e', '#99daca', '#fdf4d9'],
     icon: 'M-38 1 Q-13 -32 19 -5 L37 -20 L37 20 L19 6 Q-13 32 -38 1 Z M-20 -4 L-19 -4 M-34 29 Q-21 21 -6 29 T29 29',
-        hint: '左捏蓄力松开抛竿 · 右捏走或收线 · 握把收线|Hold L to cast · R walk or reel · Grip reels',
+        hint: '看向落点 · 左捏蓄力松开抛竿 · 右捏走或收线|Look to aim · Hold L to cast · R walk or reel',
         enter: () => { document.body.dataset.picoXr = '1'; },
         release: () => held.forEach(code => key(code, false)),
         leave: () => { delete document.body.dataset.picoXr; },
