@@ -31,6 +31,7 @@ export const grade = {
 };
 
 export class Engine {
+  pico?: import('../pico.mjs').XRControls;
   readonly renderer: THREE.WebGPURenderer;
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.05, 20000);
@@ -418,10 +419,13 @@ export class Engine {
       this.timer.update();
       const dt = Math.min(this.timer.getDelta(), 1 / 20);
       this.time = this.fixedTime ?? this.time + dt;
+      const vr = this.pico;
+      if (vr?.active && !vr.begin(now)) return;
       for (const u of this.updaters) u(this.fixedTime !== null ? 0 : dt, this.time);
       if (this.hold) return;
       this.syncPreCam();
-      this.pipeline.render();
+      if (vr?.active) vr.draw();
+      else this.pipeline.render();
       this.frame++;
       this.lastKind = this.frameKind;
       this.lastCpu = performance.now() - now;

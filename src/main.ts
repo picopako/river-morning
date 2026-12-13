@@ -1,3 +1,4 @@
+import { installXR } from './pico.mjs';
 import './style.css';
 import './ui/quality.css';
 import * as THREE from 'three/webgpu';
@@ -363,6 +364,28 @@ async function main() {
     if (frames === READY) {
       window.__RM.loadMs = performance.now() - loadStart;
       window.__RM.ready = true;
+      let reeling = false;
+      const held = new Set<string>();
+      const key = (code: string, down: boolean) => {
+        if (down === held.has(code)) return;
+        if (down) held.add(code); else held.delete(code);
+        window.dispatchEvent(new KeyboardEvent(down ? 'keydown' : 'keyup', { code }));
+      };
+      engine.pico = installXR(THREE, engine.renderer, engine.scene, camera, {
+        title: '晨河钓场|River morning', sides: 8, colors: ['#142f3e', '#99daca', '#fdf4d9'],
+    icon: 'M-38 1 Q-13 -32 19 -5 L37 -20 L37 20 L19 6 Q-13 32 -38 1 Z M-20 -4 L-19 -4 M-34 29 Q-21 21 -6 29 T29 29',
+        hint: '左捏蓄力松开抛竿 · 右捏走或收线 · 握把收线|Hold L to cast · R walk or reel · Grip reels',
+        enter: () => { document.body.dataset.picoXr = '1'; },
+        release: () => held.forEach(code => key(code, false)),
+        leave: () => { delete document.body.dataset.picoXr; },
+        actions: [['拿放鱼竿|Rod', () => { key('KeyE', true); key('KeyE', false); }], ['右捏收线|Reel mode', () => { reeling = true; }], ['右捏行走|Walk mode', () => { reeling = false; }]],
+        input(v) {
+          key('Space', v.action);
+          key('KeyR', v.grip || (reeling && v.thrust > .1));
+          key('KeyW', !reeling && v.y > .24); key('KeyS', !reeling && v.y < -.24);
+          key('KeyD', !reeling && v.x > .24); key('KeyA', !reeling && v.x < -.24);
+        },
+      });
       setProgress(1, 'Ready');
       loadingEl.classList.add('done');
     }

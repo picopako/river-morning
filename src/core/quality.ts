@@ -201,7 +201,7 @@ function decide(kind: Kind, guess: Preset): Preset {
 
 const webdriver = navigator.webdriver === true;
 const urlQ = url.get('quality');
-const urlBackend = url.get('backend');
+const urlBackend = ('xr' in navigator && /pico|quest|android/i.test(navigator.userAgent)) ? 'webgl' : url.get('backend');
 const renderer0 = webglRenderer();
 const name0 = cleanName(renderer0);
 const class0 = classify(name0);

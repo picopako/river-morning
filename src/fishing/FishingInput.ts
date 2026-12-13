@@ -35,7 +35,7 @@ export class FishingInput implements FishingButtons {
 
   /** the buttons are live (false while `requireLock` waits for the pointer lock) */
   get ready(): boolean {
-    return !this.requireLock || document.pointerLockElement !== null;
+    return !this.requireLock || document.body.hasAttribute('data-pico-xr') || document.pointerLockElement !== null;
   }
 
   private press(which: 'cast' | 'reel', down: boolean) {
