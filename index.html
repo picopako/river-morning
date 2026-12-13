@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>River Morning</title>
+    <meta name="description" content="A quiet morning of fishing by a clear mountain river: walk the bank, cast into the pool, play a trout and let it go, from dawn to a moonlit night." />
+    <meta name="theme-color" content="#0b0d0f" />
+    <meta property="og:title" content="River Morning" />
+    <meta property="og:description" content="A quiet morning of fishing by a clear mountain river." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://starknightt.github.io/river-morning/" />
+    <meta property="og:image" content="https://starknightt.github.io/river-morning/social-preview.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="River Morning: the angler on the gravel bar at golden hour, the river and the peaks behind" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://starknightt.github.io/river-morning/social-preview.jpg" />
+    <!-- no favicon file: without this the browser requests /favicon.ico and logs a 404 -->
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-B7FUp8Qm.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three.core-C1_4gXlB.js">
+    <link rel="modulepreload" crossorigin href="./assets/tsl-CE-MBf-f.js">
+    <link rel="modulepreload" crossorigin href="./assets/noise-NEBisW8n.js">
+    <link rel="modulepreload" crossorigin href="./assets/River-BMrkOg8T.js">
+    <link rel="modulepreload" crossorigin href="./assets/Layout-D3VlQcyR.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cljn0ewr.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading">
+      <div class="loading-inner">
+        <div class="loading-title">River Morning</div>
+        <div class="loading-bar"><div class="loading-fill"></div></div>
+        <div class="loading-text">Loading</div>
+      </div>
+    </div>
+    <div id="hud"></div>
+  
+<!-- star-toast: asks once, after 2 minutes of play, for a GitHub star -->
+<script>
+(function () {
+  var REPO = "https://github.com/StarKnightt/river-morning";
+  var KEY = "starToast:river-morning";
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get("hud") === "0" || q.has("record") || q.has("nostar")) return;
+    if (localStorage.getItem(KEY)) return;
+  } catch (e) {}
+  var waitStart = Date.now();
+  function ready() {
+    return !document.pointerLockElement && !document.fullscreenElement && document.visibilityState === "visible";
+  }
+  function show() {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    var el = document.createElement("div");
+    el.setAttribute("role", "status");
+    el.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;gap:10px;" +
+      "padding:10px 12px 10px 14px;border-radius:12px;background:rgba(20,20,24,.82);color:#fff;" +
+      "font:500 13px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);" +
+      "backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;";
+    var txt = document.createElement("span");
+    txt.textContent = "enjoying it? a ⭐ on github helps a lot";
+    var a = document.createElement("a");
+    a.href = REPO; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "star";
+    a.style.cssText = "color:#111;background:#ffd84d;padding:4px 10px;border-radius:8px;text-decoration:none;font-weight:600;";
+    var x = document.createElement("button");
+    x.setAttribute("aria-label", "close");
+    x.textContent = "×";
+    x.style.cssText = "background:none;border:0;color:#bbb;font-size:18px;line-height:1;cursor:pointer;padding:0 2px;";
+    function hide() { el.style.opacity = "0"; el.style.transform = "translateY(10px)"; setTimeout(function () { el.remove(); }, 450); }
+    x.onclick = hide; a.onclick = function () { setTimeout(hide, 300); };
+    el.appendChild(txt); el.appendChild(a); el.appendChild(x);
+    document.body.appendChild(el);
+    requestAnimationFrame(function () { el.style.opacity = "1"; el.style.transform = "none"; });
+    setTimeout(hide, 15000);
+  }
+  var t = setInterval(function () {
+    if (Date.now() - waitStart < 120000) return;
+    if (!ready()) return;
+    clearInterval(t); show();
+  }, 3000);
+})();
+</script>
+</body>
+</html>

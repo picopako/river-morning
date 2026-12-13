@@ -1,0 +1,1 @@
+var e={cabin:{x:9,z:23.5,rotY:-.12},campfire:{x:1.5,z:13.2},dock:{x:11.5,zBase:7.6,zTip:1.1},spawn:{x:0,z:9},flats:[{x:9,z:23.5,r:5,blend:6,strength:.8},{x:1.5,z:13.2,r:3,blend:3}]};export{e as t};
